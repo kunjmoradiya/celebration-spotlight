@@ -2,10 +2,26 @@
 
 This is a small preview of the existing celebration website. The original local database, passwords, uploads, access codes, OAuth credentials and payment keys are excluded. The new deployment starts empty. Keep your original local installation and data.
 
+## Updating a failed deployment
+
+Extract this release into a fresh directory. Keep the folders intact. Open the directory containing vercel.json and check that these paths exist.
+
+    api/spotlight.js
+    lib/handler.mjs
+    lib/index.html
+    public/celebrate.js
+    package.json
+    package-lock.json
+    vercel.json
+
+If using GitHub, commit the extracted files to the branch connected to Vercel. Replace the old api/spotlight.mjs entry with api/spotlight.js and update vercel.json in the same commit. Keep the rest of the api, lib and public directories together. Verify these files in the GitHub file list after pushing. Vercel’s Root Directory should point to the folder containing vercel.json. If these files are at the repository root, keep the default root. Choose the Other framework preset. Trigger a deployment of the new commit.
+
+If Vercel still mentions api/spotlight.mjs in a build error, it is reading the old configuration. Check the deployed commit and the Root Directory. The new configuration refers only to api/spotlight.js.
+
 ## 1. Deploy the preview
 
 1. Extract the ZIP to its own folder. The folder containing `vercel.json`, `package.json`, `api`, `lib` and `public` is the project root.
-2. With Node.js 24 and npm installed, open a terminal in that folder and run `npx vercel@latest --prod`. Sign in and create a Vercel project. Choose the current directory and the **Other** framework preset. Accept the configuration in the archive. Leave the build command empty and use the included public output directory.
+2. With Node.js 24 and npm installed, open a terminal in that folder and run `npx vercel@latest --prod`. Sign in and link your existing Vercel project, or create one on the first deployment. Choose the current directory and the **Other** framework preset. Accept the configuration in the archive. Leave the build command empty and use the included public output directory.
 3. Alternatively, push the extracted files to a private Git repository and import it in [Vercel](https://vercel.com/new). Select that same root directory. Leave the install command at the default. Never upload your local database or a file of secrets.
 4. Open the stable production domain on HTTPS. The homepage, auction rooms, plan prices, memory wall, private access form and policies should load. A read-only notice is expected at this stage. Opening the HTML file from disk will bypass the server.
 

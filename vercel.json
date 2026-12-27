@@ -3,7 +3,7 @@
   "framework": null,
   "outputDirectory": "public",
   "functions": {
-    "api/spotlight.mjs": {
+    "api/spotlight.js": {
       "includeFiles": "lib/**",
       "maxDuration": 60
     }
