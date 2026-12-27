@@ -1,0 +1,103 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "outputDirectory": "public",
+  "functions": {
+    "api/spotlight.mjs": {
+      "includeFiles": "lib/**",
+      "maxDuration": 60
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/api/spotlight?spot_path=/"
+    },
+    {
+      "source": "/private-memory",
+      "destination": "/api/spotlight?spot_path=/private-memory"
+    },
+    {
+      "source": "/policies",
+      "destination": "/api/spotlight?spot_path=/policies"
+    },
+    {
+      "source": "/policies.html",
+      "destination": "/api/spotlight?spot_path=/policies.html"
+    },
+    {
+      "source": "/favicon.ico",
+      "destination": "/api/spotlight?spot_path=/favicon.ico"
+    },
+    {
+      "source": "/state",
+      "destination": "/api/spotlight?spot_path=/state"
+    },
+    {
+      "source": "/market",
+      "destination": "/api/spotlight?spot_path=/market"
+    },
+    {
+      "source": "/login",
+      "destination": "/api/spotlight?spot_path=/login"
+    },
+    {
+      "source": "/register",
+      "destination": "/api/spotlight?spot_path=/register"
+    },
+    {
+      "source": "/logout",
+      "destination": "/api/spotlight?spot_path=/logout"
+    },
+    {
+      "source": "/google/start",
+      "destination": "/api/spotlight?spot_path=/google/start"
+    },
+    {
+      "source": "/callback",
+      "destination": "/api/spotlight?spot_path=/callback"
+    },
+    {
+      "source": "/bid",
+      "destination": "/api/spotlight?spot_path=/bid"
+    },
+    {
+      "source": "/post",
+      "destination": "/api/spotlight?spot_path=/post"
+    },
+    {
+      "source": "/memories/:rest*",
+      "destination": "/api/spotlight?spot_path=/memories/:rest*"
+    },
+    {
+      "source": "/booking/:rest*",
+      "destination": "/api/spotlight?spot_path=/booking/:rest*"
+    },
+    {
+      "source": "/auction/:rest*",
+      "destination": "/api/spotlight?spot_path=/auction/:rest*"
+    },
+    {
+      "source": "/art/:rest*",
+      "destination": "/api/spotlight?spot_path=/art/:rest*"
+    },
+    {
+      "source": "/image/:rest*",
+      "destination": "/api/spotlight?spot_path=/image/:rest*"
+    },
+    {
+      "source": "/show/:rest*",
+      "destination": "/api/spotlight?spot_path=/show/:rest*"
+    },
+    {
+      "source": "/history/:rest*",
+      "destination": "/api/spotlight?spot_path=/history/:rest*"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/spotlight",
+      "schedule": "30 18 * * *"
+    }
+  ]
+}

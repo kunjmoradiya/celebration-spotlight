@@ -1,0 +1,12 @@
+.env
+.env.*
+.vercel/
+.git/
+node_modules/
+*.db*
+*.sqlite*
+*.key
+*.pem
+*.zip
+*.log
+.spotlight-private/
