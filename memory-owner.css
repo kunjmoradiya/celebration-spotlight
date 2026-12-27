@@ -1,0 +1,13 @@
+.mem-choice{border:0;padding:0;margin:15px 0}.mem-choice legend{font:600 21px Georgia;margin-bottom:12px}
+.mem-choice label{border-radius:15px;border:1px solid #dec9c1;background:#fff;padding:15px;cursor:pointer}
+.mem-choice label:has(:checked){background:#fce5de;box-shadow:0 0 0 2px #a8314a inset}
+#memoryEditor input[type=radio]{display:inline;width:auto;accent-color:#ac3147;margin:0 6px 9px 0}
+#memoryEditor input[type=checkbox]{accent-color:#ac3147}.mem-preview{display:flex;gap:8px;overflow-x:auto}
+.mem-preview img,.mem-preview video{border-radius:10px;width:90px;height:90px;object-fit:cover}
+.mem-owned{display:grid;grid-template-columns:minmax(100px,25%) minmax(0,1fr);gap:18px}
+#content .mem-owned>img{aspect-ratio:1;object-fit:cover}
+.mem-policy{margin:18px auto}.mem-policy p{font-size:14px}
+#memoryOwner .market-tools{gap:7px;margin:6px 0}
+#memoryOwner .market-tools button{margin:0}
+#memoryOwner [data-memory=delete]{color:#9a2530}
+@media(max-width:520px){.mem-owned{display:block}#content .mem-owned>img{max-height:150px;margin-bottom:12px}}
