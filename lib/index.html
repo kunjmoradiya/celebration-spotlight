@@ -1,0 +1,380 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Celebration Spotlight • Memory wall</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fffaf2;color:#302525;font:16px Arial}header,nav,.row,.filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.row{justify-content:space-between}header{padding:18px 6%;border-bottom:1px solid #eadfd4}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;font-size:15px;font-weight:bold;padding:13px 18px;border-radius:35px}button:hover{background:#f7e4de}.primary{background:#b93444;color:white}.primary:hover{background:#942d38}.brand{font:bold 30px Georgia;letter-spacing:-1.6px;padding:0}.brand span,i{color:#be394b}main{width:min(1160px,90%);margin:auto}section{text-align:center;padding:60px 0 48px}h1,h2,h3{font-family:Georgia;margin:0;letter-spacing:-.045em}h1{font-size:clamp(46px,6.3vw,94px);font-weight:normal;line-height:1.03}p{line-height:1.55;color:#725f58;overflow-wrap:anywhere}section p{font-size:18px}section button{padding:16px 25px}h2{font-size:34px}h3{font-size:26px;overflow-wrap:anywhere}.filters button{border:1px solid #dfd3c7;font-weight:normal;padding:9px 16px}.filters .on{background:#352725;color:white}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:26px;margin:24px 0 60px}article{background:white;border:1px solid #ecdfd2;border-radius:22px;padding:10px;cursor:pointer;box-shadow:0 5px 12px #5b342408}article:hover{transform:translateY(-3px)}article div{padding:16px 10px 8px}img,svg{display:block;width:100%;aspect-ratio:1.4;object-fit:cover;border-radius:15px}small{color:#96614e;font-size:12px;font-weight:bold;letter-spacing:.06em;text-transform:uppercase;overflow-wrap:anywhere}article h3{margin-top:9px}dialog{border:0;border-radius:24px;padding:26px;width:min(460px,94%);background:#fffaf2;color:inherit}dialog::backdrop{background:#291b1ba6}input,textarea,select{display:block;width:100%;padding:12px;background:white;border:1px solid #dacbc1;border-radius:10px;margin:6px 0 14px}label{font-size:14px}form{margin-top:18px}form button,.wide{width:100%;margin:4px 0}.wide{border:1px solid #dacbc1}footer{text-align:center;padding:24px;color:#876c61}#err{color:#ab2234}#content{overflow-wrap:anywhere}@media(max-width:700px){header{justify-content:center}nav button{padding:10px}.filters{gap:5px}.filters button{padding:8px 10px}section{padding:40px 0}}
+
+#box.large{width:min(850px,96%);max-height:92dvh}.panel{border:1px solid #ebdccc;background:white;border-radius:16px;padding:16px;margin:12px 0;overflow-wrap:anywhere}.pair,.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}.tiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,134px),1fr))}.tiles .panel{margin:0}.panel strong{display:block;margin:7px 0}.panel p{margin:6px 0}.panel button{font-size:14px;padding:10px}.panel img{max-height:420px;object-fit:contain}input[type=checkbox]{display:inline;width:auto;margin:7px}button:disabled{opacity:.6;cursor:default}button:focus-visible{outline:3px solid #b93444}#wallExtra h2{margin:24px 0 12px}#wallExtra .grid{margin-bottom:25px}#bannerArea article{display:flex;align-items:center;gap:12px}#bannerArea img{width:35%;max-height:210px}#wallExtra article img{object-fit:cover}.animated{animation:glow 2.4s ease-in-out infinite alternate}@keyframes glow{to{box-shadow:0 0 22px #dc895e88;transform:translateY(-3px)}}@media(prefers-reduced-motion:reduce){.animated{animation:none}}dialog{overflow:auto}input,select{min-width:0}.summary{background:#fbe9df;border-radius:14px;padding:14px;margin:14px 0;line-height:1.65}#content .row button{width:auto}#wallExtra details{border-bottom:1px solid #eadfd4;padding:15px 0}summary{cursor:pointer;font:bold 22px Georgia}#content img{object-fit:contain}nav{justify-content:center}
+:root{--ink:#371e39;--berry:#ad3048;--gold:#ffcc76;--paper:#fffbf5}
+body{background:var(--paper);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif}
+header{padding:17px 5%;background:#fffcf7;gap:10px}nav{gap:2px}nav button{padding:12px;font-size:14px}
+.brand{display:flex;align-items:center;gap:9px;letter-spacing:-1px;font-size:24px;text-align:left;line-height:.9}
+.brand span{font-size:37px}.brand b{font:inherit}.brand em{display:block;font:700 10px "Segoe UI",sans-serif;letter-spacing:.32em;text-transform:uppercase;margin-top:6px}
+main{width:min(1200px,91%)}.primary{background:#b0324d}.hero{margin:22px auto 35px;display:grid;grid-template-columns:1.15fr 1fr;border-radius:32px;background:radial-gradient(ellipse at 92% 110%,#fccab3,transparent 55%),linear-gradient(110deg,#fff1dc,#ffe4dd);text-align:left;padding:0;overflow:hidden}
+.hero>div:first-child{padding:clamp(22px,4.6vw,68px) 0 clamp(22px,4.6vw,68px) clamp(22px,4.6vw,68px);align-self:center;z-index:1}
+.hero h1{font-size:clamp(44px,5.1vw,76px);font-weight:500;line-height:1.01;margin:14px 0 18px}.hero p{max-width:420px;color:#684452;line-height:1.5;font-size:17px}.hero small{color:#992443;font-size:11px;letter-spacing:.13em}
+.hero svg{align-self:center;aspect-ratio:auto;height:auto;border-radius:0}.hero .row{justify-content:start;gap:8px;margin-top:22px}.hero button{padding:15px 19px;font-size:14px}.outline{border:1px solid #b87870}
+#auctionGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin:20px 0}
+.room{border-radius:21px;background:white;border:1px solid #eaded8;padding:20px;box-shadow:0 6px 20px #48203705}
+.room h3{margin:14px 0 6px;font-size:25px}.room strong{font:600 23px Georgia}.room p{font-size:14px;margin:4px 0 17px}.room button{padding:10px 15px}
+.chip{font:bold 11px 'Segoe UI',sans-serif;letter-spacing:.06em;color:#77354a;background:#fff0e9;border-radius:30px;padding:7px 11px}.live{background:#e0f4eb;color:#226645}
+.medallion{display:inline-grid;place-content:center;background:#ffe6d3;color:#83364d;width:47px;height:47px;border-radius:50%;font-size:24px}
+.room:nth-child(3n+2) .medallion{background:#eee5ff}.room:nth-child(3n) .medallion{background:#dbefe6}
+#browse{display:flex;gap:7px;overflow:auto;padding:10px 0}#browse button{white-space:nowrap;font-size:13px;padding:10px 15px}
+#rooms{scroll-margin-top:15px}.rail{display:flex;gap:18px;overflow:auto;scroll-snap-type:x mandatory;padding:10px 0 18px}.rail article{flex:0 0 min(350px,90%);scroll-snap-align:start}.rail article.premium{border:2px solid #ecb461;background:linear-gradient(120deg,#fff7df,#ffe2dd)}
+.ribbon{margin:32px 0;border-radius:26px;color:white;background:linear-gradient(125deg,#341e38,#722945);padding:clamp(20px,4vw,44px)}.ribbon h3{color:#ffcf8a}.ribbon p{color:#ffedec;margin-bottom:0}
+#marketHome h2,#auctionAds h2,#questions h2{margin-top:22px}#auctionAds p{overflow-wrap:anywhere}.quiet{font-size:14px;color:#805767}
+.market-tools{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0}.market-tools button{border:1px solid #e1c6ba;font-size:13px;padding:10px 13px}
+#questions{margin:35px 0}#content details{padding:12px 0;border-bottom:1px solid #e9dcd4}#content summary{font-size:19px}#content button{max-width:100%;white-space:normal}#content .panel button{margin-top:6px}
+#content .panel img{max-height:280px}#content .panel small{letter-spacing:.04em}
+.auction-photo{max-height:300px;object-fit:contain}.ticker{font-variant-numeric:tabular-nums;font-weight:600}
+@media(min-width:850px){.hero svg{animation:arrive .65s ease-out both}}@keyframes arrive{from{opacity:0;transform:translateY(12px)}}@media(prefers-reduced-motion:reduce){.hero svg{animation:none}}
+@media(max-width:850px){header{justify-content:center}.hero{grid-template-columns:1fr}.hero>div:first-child{padding:30px 22px 0;text-align:center}.hero .row{justify-content:center}.hero p{margin:auto}.hero svg{width:80%;max-width:330px;margin:auto}.hero h1{font-size:clamp(37px,8vw,56px)}.hero p{font-size:15px}nav button{font-size:13px;padding:10px}.hero button{padding:12px 14px;font-size:13px}h2{font-size:29px}}
+
+.site-policies{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:center;margin-top:14px}
+.site-policies a,.consent-line a{color:#86344a;text-decoration:underline;text-underline-offset:3px}
+.consent-line{display:flex;align-items:flex-start;gap:8px;line-height:1.55;margin:8px 0 15px}
+.consent-line input[type=checkbox]{margin:4px 0 0;flex:none;accent-color:#b0324d}
+</style><link rel=stylesheet href="memory-wall.css"><link rel=stylesheet href="memory-owner.css">
+<header><button class=brand data-task="home"><span>✦</span><b>Celebration<em>Spotlight</em></b></button>
+<nav><button data-task="wall">Memory Wall</button><button data-task="explore">Auctions</button><button data-task="questions">How it works</button><button data-task="pricingMenu">Pricing</button><button data-task="dashboard">Dashboard</button><button class=primary id=account data-task="profile">Sign in</button></nav></header>
+<main><aside hidden id="cloudNote" style="background:#fff2cd;color:#542d15;padding:10px 14px;border-radius:14px;margin:10px 0;text-align:center;font-size:14px">Read-only preview · Accounts and uploads will open once storage is connected.</aside><div id=privateAccess hidden></div><div id=bannerArea></div>
+<section class=hero><div><small>✦ &nbsp; Every Moment Deserves a Spotlight.</small>
+<h1>Your Special Moment Deserves <i>the Spotlight.</i></h1>
+<p>Celebrate your happiness, showcase your achievements and win the spotlight.</p>
+<div class=row><button class=primary data-task="chooseCelebration">Book Your Celebration</button><button class=outline data-task="explore">Explore Live Auctions</button></div></div>
+<svg viewBox="0 0 520 445" aria-label="Illustration of a celebration cake on a stage with balloons and confetti" role=img>
+<defs>
+<linearGradient id=arch x2=".6" y2="1"><stop stop-color="#6d284a"/><stop offset="1" stop-color="#391e36"/></linearGradient>
+<linearGradient id=icing><stop stop-color="#dd4b60"/><stop offset=".5" stop-color="#ff8590"/><stop offset="1" stop-color="#b5284c"/></linearGradient>
+<linearGradient id=cream><stop stop-color="#f69c74"/><stop offset=".5" stop-color="#fff4cc"/><stop offset="1" stop-color="#ffbf8b"/></linearGradient>
+<radialGradient id=ball cx=".3" cy=".25" r=".75"><stop stop-color="#ffac90"/><stop offset=".5" stop-color="#f75b69"/><stop offset="1" stop-color="#be254e"/></radialGradient>
+<path id=spark d="M0 -20Q2 -2 15 0Q2 2 0 20Q-2 2 -15 0Q-2 -2 0 -20" fill="#ffd478"/>
+<g id=candle><rect x="-5" width="10" height="49" rx="3" fill="#ffefb8"/><path d="M-5 10l10 -7m-10 21 10 -7m-10 21 10 -7" fill="none" stroke="#ff7880" stroke-width="4"/><path d="M0 -5Q-17 -10 2 -36Q15 -10 0 -5" fill="#ffb336"/><path d="M0 -6Q-8 -10 1 -21Q8 -11 0 -6" fill="#ffffc4"/></g>
+</defs>
+<path d="M80 375V218A176 176 0 0 1 432 218V375Z" fill="url(#arch)"/>
+<path d="M67 375V218A189 189 0 0 1 445 218V375" fill="none" stroke="#e3a461" stroke-width="2"/>
+<path d="M212 50L101 368H415L302 50Q255 30 212 50" fill="#ffcf85" opacity=".12"/>
+<ellipse cx="257" cy="384" rx="223" ry="36" fill="#b04c5b" opacity=".18"/>
+<path d="M48 350v28a208 30 0 0 0 416 0v-28" fill="url(#icing)"/><ellipse cx="256" cy="350" rx="208" ry="32" fill="#ffcc91"/>
+<g fill="none" stroke="#fcbb79" stroke-width="2"><path d="M76 220q30 35 7 78t30 51M441 180q-42 50 -15 80t-24 88M397 120q-17 39 14 75"/></g>
+<g transform="rotate(-14 70 156)"><ellipse cx="70" cy="156" rx="46" ry="60" fill="url(#ball)"/><path d="M40 137q3 -17 20 -24" stroke="#ffc8b5" stroke-width="7" stroke-linecap="round" fill="none"/></g>
+<ellipse cx="403" cy="90" rx="34" ry="44" fill="url(#cream)"/><ellipse cx="453" cy="138" rx="41" ry="56" transform="rotate(20 453 138)" fill="url(#ball)"/>
+<path d="M435 123q3 -17 21 -24" stroke="#ffc8b5" stroke-width="6" stroke-linecap="round" fill="none"/>
+<use href="#spark" x="151" y="113"/><use href="#spark" x="345" y="146"/><use href="#spark" x="115" y="264"/><use href="#spark" x="398" y="279"/><use href="#spark" x="282" y="74"/>
+<ellipse cx="254" cy="338" rx="142" ry="20" fill="#792847"/><path d="M130 255V319A124 20 0 0 0 378 319V255Z" fill="url(#icing)"/><ellipse cx="254" cy="255" rx="124" ry="21" fill="#ffeac3"/>
+<path d="M130 255q16 57 46 16q24 52 49 4q25 54 55 0q32 49 54 -4q30 34 44 -16Q259 283 130 255" fill="#fff0cb"/>
+<path d="M171 188v55a83 18 0 0 0 166 0v-55" fill="url(#cream)"/><ellipse cx="254" cy="188" rx="83" ry="17" fill="#fffadd"/>
+<path d="M171 188q16 49 40 12q20 48 43 4q22 41 44 -4q20 40 39 -12q-78 15 -166 0" fill="#fffadd"/>
+<use href="#candle" x="213" y="139"/><use href="#candle" x="254" y="132"/><use href="#candle" x="295" y="139"/>
+<g fill="#ca2849"><circle cx="181" cy="185" r="10"/><circle cx="224" cy="199" r="10"/><circle cx="281" cy="198" r="10"/><circle cx="326" cy="185" r="10"/></g>
+<g stroke-width="6" stroke-linecap="round"><path d="M105 61l-6 10m235 -6 5 11M45 264l-7 10m433 14 8 8" stroke="#cc435c"/><path d="M136 191l-4 8m246 -19 -5 11m-190 -102 6 6m-34 210 4 6m43 -1 5 7m44 -5 4 8m46 -8 4 6m43 -16 5 7" stroke="#ffcb70"/></g>
+</svg></section>
+<div id=liveNote role=status hidden class=summary></div><div id=auctionAds></div>
+<div id=rooms><div class=row><h2>Live Auctions</h2><small id=indiaTime></small></div><p id=marketInfo></p><div id=browse class=filters aria-label="Browse categories"></div><div id=auctionGrid></div><div id=moreRooms></div></div>
+<div id=marketHome></div><section id=memoryWall aria-label="Digital Memory Wall"></section>
+<div id=questions class=ribbon><h2>How It Works</h2><div class=pair><div><h3>01 · Enter</h3><p>Pick a category, add your photo and pay its entry fee once your submission is approved.</p></div><div><h3>02 · Bid</h3><p>Bid with a verified payment commitment. The highest bidder has a limited time to pay separately.</p></div><div><h3>03 · Celebrate</h3><p>One paid winner takes the premium spot. Every other eligible paid entrant gets five minutes at no additional cost.</p></div></div></div>
+<div class=row><h2>Regular fixed-duration ads</h2><button class=outline data-task="showPlans">View plans</button></div>
+<div id=wallExtra></div>
+<div class=market-tools><button data-task="book">Schedule a fixed display</button><button data-task="myBookings">My bookings</button><button data-task="editMemory">Add a memory</button></div><details id=legacyWall><summary>Classic memory wall & offers</summary><div class=market-tools><button data-task="create">Add a classic memory</button><button data-task="bids">Memory wall offers</button></div>
+
+<div class=row><h2>Memory wall</h2><div class=filters id=filters></div></div><div class=grid id=cards></div></details></main><footer><div id=statusline></div><div class="site-policies" aria-label="Policies and contact">
+<a href="policies.html#terms" data-policy="terms">Terms and conditions</a>
+<a href="policies.html#privacy" data-policy="privacy">Privacy notice</a>
+<a href="policies.html#refunds" data-policy="refunds">Refunds</a>
+<a href="policies.html#contact" data-policy="contact">Contact</a>
+</div></footer>
+<dialog id=box><div class=row><h2 id=heading></h2><button data-task="close" aria-label="Close">✕</button></div><div id=content></div><p id=err role=alert></p></dialog>
+<script>
+const $=id=>document.getElementById(id),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+let state,category='All',list
+const samples=['Birthday','Anniversary','Graduation'].map((event,i)=>({id:-1-i,event,title:['Happy birthday, Aanya!','Ten years of us','You did it, Kabir!'][i],msg:['May this year be full of sunny mornings and late-night cake.','I still remember our first walk in the rain.','From the first exam to the final walk across the stage. So proud of you.'][i],day:['2026-05-18','2026-05-16','2026-05-12'][i]}))
+function art(i){
+let a='', colors=['#d4444c','#fff4dc','#efa632','#537560']
+for(let j=0;j<30;j++)a+='<path d="M'+(12+j*107%378)+' '+(15+j*j*13%250)+'l'+(j%2?5:-5)+' 8" stroke="'+colors[j%4]+'" stroke-width="4" stroke-linecap="round"/>'
+let shape=''
+if(i===0){
+shape='<ellipse cx="200" cy="230" rx="136" ry="19" fill="#ad3946"/><rect x="90" y="132" width="220" height="94" rx="22" fill="#fff2cf"/><path d="M90 180h220v18H90" fill="#eb7066"/><ellipse cx="200" cy="135" rx="110" ry="27" fill="#fffbea"/>'
+for(let j=0;j<5;j++)shape+='<g transform="translate('+(132+34*j)+' 126)"><rect x="-6" y="-56" width="12" height="60" rx="4" fill="'+colors[j%2?3:0]+'"/><path d="M0 -60Q-17 -65 1 -92Q17 -62 0 -60" fill="#ed7123"/></g>'
+for(let j=0;j<9;j++)shape+='<circle cx="'+(103+j*24)+'" cy="'+(141+16*Math.sin(j*Math.PI/8))+'" r="13" fill="#fffbea"/>'
+}else if(i===1){
+for(let j=0;j<7;j++){
+let x=[100,155,233,298,127,255,190][j],y=[121,71,65,115,171,164,126][j]
+shape+='<path d="M200 269L'+x+' '+y+'" stroke="#355941" stroke-width="6"/><g transform="translate('+x+' '+y+')">'
+for(let t=0;t<8;t++)shape+='<ellipse cy="-22" rx="15" ry="25" transform="rotate('+t*45+')" fill="'+['#fff2cc','#df5250','#ff9991'][j%3]+'"/>'
+shape+='<circle r="15" fill="#efa632"/></g>'
+}
+shape+='<path d="M200 224Q122 174 157 240L245 207Q268 260 200 224L169 282M200 224L230 280" fill="#c43f43" stroke="#c43f43" stroke-width="7"/>'
+}else shape='<g transform="rotate(-10 200 140)"><path fill="#363354" d="M111 118v70Q200 248 289 188V118"/><path fill="#24243c" d="M30 112L200 44L370 112L200 179Z"/><path d="M200 109L320 142V210" fill="none" stroke="#f7ac27" stroke-width="7"/><circle cx="200" cy="109" r="10" fill="#ffcb58"/><path d="M320 183l-15 51h30Z" fill="#f7ac27"/></g>'
+return '<svg viewBox="0 0 400 285" style="background:'+['#ffc4bb','#bcd5bd','#c9c5ee'][i]+'">'+a+shape+'</svg>'
+}
+const photo=x=>x.id<0?art(-1-x.id):offline?'<img alt=Memory src=data:image/jpeg;base64,'+x.image+'>':'<img alt="Memory" src="/image/'+x.id+'">'
+const offline=location.protocol==='file:', privateMemoryPage=location.pathname==='/private-memory'
+async function api(path,data){
+let response=await fetch('/'+path,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{})
+if(response.status===413)throw Error('Please send less than 4 MB per request.')
+let result=await response.json()
+if(result.error)throw Error(result.error)
+return result
+}
+function error(e){if(box.open)err.textContent=e.message;else alert(e.message)}
+async function refresh(){
+state=await api('state')
+$('cloudNote').hidden=!state.readOnly
+account.textContent=state.user?'Account':'Sign in'
+statusline.textContent=offline?'Offline guest preview • No real payments':state.demo?'Local preview • Bookings require verified payment':'Celebration Spotlight • Public memory wall'
+filter(category)
+}
+function filter(c){
+category=c
+window.renderShows?.()
+filters.innerHTML=['All',...(state.booking?.events||['Birthday','Anniversary','Graduation']),'Other'].map(v=>'<button class="'+(c===v?'on':'')+'">'+v+'</button>').join('')
+for(let b of filters.children)b.onclick=()=>filter(b.textContent)
+list=state.posts.filter(x=>x.paid).sort((a,b)=>Number(b.id===state.bid?.pid)-Number(a.id===state.bid?.pid))
+
+cards.innerHTML=''
+list.forEach(x=>{
+if(c!=='All'&&c!==x.event)return
+let el=document.createElement('article')
+el.tabIndex=0
+el.innerHTML=photo(x)+'<div><small>'+(x.id<0?'Sample · ':state.bid?.pid===x.id?'★ Featured · ':'')+esc(x.event)+' · '+esc(x.day)+'</small><h3>'+esc(x.title)+'</h3></div>'
+el.onclick=()=>modal(x.title,photo(x)+'<p>'+esc(x.msg)+'</p><small>'+esc(x.day)+'</small>')
+el.onkeydown=e=>{if(e.key==='Enter')el.click()}
+cards.append(el)
+})
+if(!cards.children.length)cards.textContent='No memories here yet.'
+}
+function modal(title,html,submit){delete content.dataset.auction;delete content.dataset.show;box.classList.remove("large");box.scrollTop=0;
+heading.textContent=title;content.innerHTML=html;err.textContent=''
+box.showModal()
+let f=content.querySelector('form')
+if(f)f.onsubmit=async e=>{e.preventDefault();let b=e.submitter;b.disabled=true;try{await submit(Object.fromEntries(new FormData(f)))}catch(e){error(e)}finally{b.disabled=false}}
+}
+const policyPage=offline?'policies.html':'/policies'
+for(const link of document.querySelectorAll('footer [data-policy]'))link.href=policyPage+'#'+link.dataset.policy
+function profile(register=false){
+ if(!state)return
+ if(state.readOnly)return modal("Read-only preview","<p>You can explore celebrations and pricing. Sign-in and uploads will be available once the site owner connects private storage.</p>")
+ if(state.user){
+  const posts=state.posts.filter(x=>x.mine).map(x=>'<p>'+esc(x.title)+(x.paid?' · Published':state.pay?act('Pay ₹99',['checkout',x.id])+act('Check payment',['verify',x.id]):' · Draft')+'</p>').join('')
+  return modal('Account','<p>'+esc(state.user.email)+'</p>'+bookingLinks()+act('Auction dashboard','dashboard','wide')+act('My memories','mine','primary wide')+'<h3>Classic memories</h3>'+(posts||'<p>No memories yet.</p>')+act('Sign out','logout','wide'))
+ }
+ const label=register?'Create account':'Sign in',minimum=register?15:10
+ const terms='<label class="consent-line"><input required type="checkbox" name="terms" value="yes"><span>I am at least 18 years old, agree to the <a href="'+policyPage+'#terms" target="_blank" rel="noopener noreferrer">Terms and Conditions</a> and acknowledge the <a href="'+policyPage+'#privacy" target="_blank" rel="noopener noreferrer">Privacy Notice</a>.</span></label>'
+ modal(label,'<form id="authForm" method="post"><label>Email<input required name=email type=email maxlength=254 autocomplete="email"></label><label>Password<input required name=password type=password minlength="'+minimum+'" maxlength=128 autocomplete="'+(register?'new-password':'current-password')+'" placeholder="At least '+minimum+' characters"></label>'+(register?'<p class=quiet>Use a unique password with 15 to 128 characters.</p>':'')+''+terms+'<button class=primary type=submit>'+label+'</button></form><button type=button class=wide data-task="google" '+(state.google?'':'disabled')+'>Continue with Google'+(state.google?'':' (setup required)')+'</button>'+act(register?'Already registered? Sign in':'Create an account',register?'profile':'register'),async d=>{await api(register?'register':'login',d);await done()})
+}
+async function googleStart(){
+ const consent=$('authForm')?.elements.terms
+ if(!state.google||!consent||!consent.reportValidity()||!consent.checked)return
+ const result=await api('google/start',{terms:'yes'})
+ const url=new URL(result.url)
+ if(url.origin!=='https://accounts.google.com'||url.pathname!=='/o/oauth2/v2/auth')throw Error('Google sign-in is unavailable.')
+ location.assign(url.href)
+}
+async function done(){box.close();await refresh();await window.MemoryWall?.refresh()}
+function create(){
+if(!state.user)return profile()
+modal('Add a memory','<p>Your photo, date and message will be public. Checkout is paused. Saving a draft is free.</p><form><label>Title<input required name=title maxlength=70></label><label>Occasion<select name=event><option>Birthday<option>Anniversary<option>Graduation<option>Other</select></label><label>Event date<input required type=date name=day></label><label>Message<textarea required name=msg maxlength=350></textarea></label><label>Photo you have permission to share<input required name=image type=file accept="image/jpeg,image/png,image/webp"></label><label><input type=checkbox name=consent required>I consent to public display of this classic memory.</label><button class=primary>'+(state.demo?'Publish preview':state.pay?'Continue to Dodo Payments':'Save draft')+'</button></form>',async d=>{
+let im=await createImageBitmap(d.image),canvas=document.createElement('canvas'),scale=Math.min(1,1400/Math.max(im.width,im.height))
+canvas.width=im.width*scale;canvas.height=im.height*scale;canvas.getContext('2d').drawImage(im,0,0,canvas.width,canvas.height)
+d.image=canvas.toDataURL('image/jpeg',.87).split(',')[1]
+d.consent=d.consent==='on';let {id}=await api('post',d);category='All';await done();if(!state.demo){profile();if(state.pay)await checkout(id)}
+})
+}
+async function verify(id,data={}){await api('verify',{id,...data});await done()}
+async function checkout(id){
+const result=await api('order',{id})
+if(result.paid)return done()
+location.assign(result.url)
+}
+function bids(){
+let mine=state.posts.filter(x=>x.mine&&x.paid),min=(state.bid?.amount||0)+1
+modal('Featured spot','<p>The highest offer keeps the first spot until someone bids higher. Offers are free and nonbinding.</p><h3>Current offer ₹'+(min-1)+'</h3>'+(mine.length?'<form><label>Memory<select name=id>'+mine.map(x=>'<option value="'+x.id+'">'+esc(x.title)+'</option>').join('')+'</select></label><label>Your offer in rupees<input type=number name=amount required min='+min+' max=100000></label><button class=primary>Place bid</button></form>':'<p>Publish a memory to bid.</p><button class=primary data-task="create">Get started</button>'),async d=>{await api('bid',{id:+d.id,amount:+d.amount});category='All';await done()})
+}
+function startSite(){refresh().then(async()=>{
+if(offline)return
+const id=Number(new URLSearchParams(location.search).get('memory'))
+if(!id)return
+history.replaceState(null,'','/')
+profile()
+if(state.posts.some(x=>x.mine&&!x.paid&&x.id===id))await verify(id)
+}).catch(error)}
+if(!privateMemoryPage)import('/celebrate.js').then(startSite).catch(error)
+let market,selected=0,expanded=false,roomOpen=0,skew=0,management
+// Render command names and data separately. Only this allowlist handles delegated actions.
+const attr=value=>esc(value).replaceAll('"','&quot;').replaceAll("'",'&#39;')
+function taskAttrs(action){
+ const [name,arg]=Array.isArray(action)?action:[action]
+ return 'data-task="'+attr(name)+'"'+(arg===undefined?'':' data-arg="'+attr(arg)+'"')
+}
+const act=(label,action,style='')=>'<button type=button class="'+attr(style)+'" '+taskAttrs(action)+'>'+esc(label)+'</button>'
+const tasks=Object.freeze({
+ home:()=>window.scrollTo({top:0,behavior:'smooth'}),
+ wall:()=>$('memoryWall').scrollIntoView(), questions:()=>$('questions').scrollIntoView(),
+ explore,pricingMenu,dashboard,chooseCelebration,create,bids,
+ close:()=>box.close(),profile:()=>profile(),register:()=>profile(true),google:googleStart,
+ logout:async()=>{try{await Memory.api('lock',{})}finally{await api('logout',{});await done()}},
+ checkout:id=>checkout(Number(id)),verify:id=>verify(Number(id)),
+ editMemory:()=>Memory.edit(),mine:()=>Memory.mine(),memoryAdmin:()=>memoryAdmin(),
+ expandRooms:()=>{expanded=!expanded;drawMarket()},
+ pick:id=>pick(Number(id)),openRoom:id=>openRoom(Number(id)),prepareEntry:id=>prepareEntry(Number(id)),
+ auctionAdmin,auctionReceipt:i=>auctionReceipt(Number(i)),editCategory:id=>editCategory(Number(id)),
+ pauseRoom:id=>adminAction('pauseRoom',{id:Number(id)}),
+ approveEntry:id=>adminAction('moderate',{id:Number(id),allow:true}),
+ requestEdits:id=>adminAction('moderate',{id:Number(id),allow:false}),
+ toggleUser:id=>adminAction('user',{id:Number(id)}),toggleReview:id=>adminAction('review',{id:Number(id)}),
+ refundReview:i=>adminAction('refundReview',{ref:management.payments[Number(i)].ref}),
+ prioritize:id=>adminAction('prioritize',{id:Number(id)}),
+ dailyReport:()=>reportCSV(10),monthlyReport:()=>reportCSV(7),
+ showEvent:ref=>window.showEvent(ref),showPlans:()=>window.showPlans(),
+ book:plan=>window.book(plan),myBookings:filter=>window.myBookings(filter),
+ detailsOf:ref=>window.detailsOf(ref),adminDetails:ref=>window.detailsOf(ref,true),
+ extendBooking:ref=>window.extendBooking(ref),adminPanel:()=>window.adminPanel(),
+ receipt:cid=>window.receipt(cid),cancelExtension:cid=>window.cancelExtension(cid),
+ payBooking:cid=>window.payBooking(cid),checkCharge:cid=>window.checkCharge(cid),
+ releaseHold:cid=>window.releaseHold(cid),refundCharge:cid=>window.refundCharge(cid),
+ pauseEvent:ref=>window.pauseEvent(ref),moveEvent:ref=>window.moveEvent(ref),
+ editRates:()=>window.editRates(),openDay:d=>window.openDay(d),
+ specialDay:()=>window.specialDay(),blockHour:t=>window.blockHour(Number(t))
+})
+document.addEventListener('click',async event=>{
+ const el=event.target.closest('button[data-task],article[data-task]')
+ if(!el||el.disabled||el.onclick||event.defaultPrevented||!Object.hasOwn(tasks,el.dataset.task))return
+ if(el.tagName==='BUTTON')el.disabled=true
+ try{await tasks[el.dataset.task](el.dataset.arg)}catch(e){error(e)}
+ finally{if(el.tagName==='BUTTON')el.disabled=false}
+})
+document.addEventListener('keydown',event=>{
+ if((event.key==='Enter'||event.key===' ')&&event.target.matches('article[data-task]')){
+  event.preventDefault();event.target.click()
+ }
+})
+const when=t=>new Date(t).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'})+' IST'
+const callMarket=(p,d={})=>api('auction/'+p,d)
+function sheet(title,html,fn){modal(title,html,fn);box.classList.add('large');box.scrollTop=0}
+function explore(){box.close();$('rooms').scrollIntoView({behavior:'smooth'})}
+function chooseCelebration(){sheet('Book your celebration',act('Daily auction · choose a category','explore','primary wide')+act('Fixed-duration display','book','wide')+'<p>Checkout opens after deployment. Saving a draft does not enter you in an auction.</p>')}
+function pricingMenu(){sheet('Entry fee pricing',market.rooms.map(x=>act(x.name+' · ₹'+x.fee,['openRoom',x.id],'wide')).join('')+act('Fixed-duration plans','showPlans','primary wide'))}
+function clocks(){
+ const t=Date.now()+skew
+ $('indiaTime').textContent=when(t)
+ document.querySelectorAll('[data-clock]').forEach(el=>{let n=Math.max(0,Math.ceil((el.dataset.clock-t)/1000));el.textContent=[Math.floor(n/3600),Math.floor(n/60)%60,n%60].map(x=>String(x).padStart(2,'0')).join(':')})
+}
+const timer=s=>['Paused','Settled','Settlement','Offline'].includes(s.stage)?esc(s.stage):(s.stage==='Live'?'Closes in ':s.stage==='Scheduled'?'Opens in ':'Starts in ')+'<span class=ticker data-clock="'+(s.stage==='Live'?s.ends:s.stage==='Scheduled'?s.opens:s.starts)+'"></span>'
+function drawMarket(){
+ const rooms=market.rooms.filter(s=>!selected||s.cat===selected)
+ $('marketInfo').textContent='Daily category rooms · Entry payments and paid bidding are paused until launch.'
+ $('browse').innerHTML=act('All categories',['pick',0],!selected?'on':'')+market.rooms.map(x=>act(x.name,['pick',x.cat],selected===x.cat?'on':'')).join('')
+ $('auctionGrid').innerHTML=rooms.slice(0,expanded?999:4).map(s=>`<div class=room><div class=row><span class=medallion>${['✦','♛','♥','✎','★','◇','✉','✧'][s.cat%8]}</span><span class="chip ${s.stage==='Live'?'live':''}">${s.stage}</span></div><h3>${esc(s.name)}</h3><p>${timer(s)}</p><div class=row><div><small>Entry fee</small><br><strong>₹${s.fee}</strong></div>${act(offline?'Details':'View room',['openRoom',s.id],'outline')}</div><p style="margin:14px 0 0">${s.count?'Highest bid ₹'+s.highest+' · '+s.count+' bids':offline?'':'No bids yet'}</p></div>`).join('')
+ $('moreRooms').innerHTML=rooms.length>4?act(expanded?'Show fewer':'Browse all '+rooms.length+' categories','expandRooms','wide'):''
+ const ad=(title,items)=>'<h2>'+title+'</h2>'+(items.length?'<div class=rail>'+items.map(a=>`<article class="${a.lane?'':'premium'}"><img src="/art/${a.pid}" alt="Celebration"><div><small>${a.lane?'Five minutes':'★ Winner'} · ${esc(a.name)}</small><h3>${esc(a.title)}</h3><p>${esc(a.message)}</p>Until ${when(a.finish)}</div></article>`).join('')+'</div>':'<p class=quiet>No active displays yet.</p>')
+ const ads=market.ads.filter(a=>!selected||market.rooms.some(r=>r.cat===selected&&r.name===a.name))
+ $('auctionAds').innerHTML=ads.some(a=>!a.lane)?ad('Premium spotlight',ads.filter(a=>!a.lane)):''
+ $('marketHome').innerHTML='<h2>Today’s Premium Winners</h2>'+(rooms.filter(x=>x.winner).map(x=>'<p>'+esc(x.name)+' · Winner #'+x.winner.pid+' · ₹'+x.winner.amount+'</p>').join('')||'<p>Winners appear after their payment is verified.</p>')+ad('Five-minute celebrations',ads.filter(a=>a.lane))+'<h2>Customer testimonials</h2>'+(market.reviews.map(x=>'<blockquote>'+esc(x.review)+' — '+esc(x.nickname)+'</blockquote>').join('')||'<p>Reviews open after a customer’s first display.</p>')
+ clocks()
+}
+function pick(id){selected=id;drawMarket()}
+async function loadMarket(){
+ const next=offline?{rooms:['Birthday','Anniversary','Education Success','Achievement','Engagement','Special Announcement','Graduation','Job Selection','Business Achievement','Personal Achievement','Festival Greetings'].map((name,i)=>({id:i+1,cat:i+1,name,fee:i===2?79:i===5?149:99,stage:'Offline'})),ads:[],reviews:[],now:Date.now()}:await api('market')
+ skew=next.now-Date.now()
+ const changed=!market||['rooms','ads','reviews'].some(k=>JSON.stringify(market[k])!==JSON.stringify(next[k]))
+ market=next
+ if(changed){drawMarket();if(box.open&&content.dataset.auction)await roomStats(+content.dataset.auction)}
+}
+async function roomStats(id){
+ const s=market.rooms.find(x=>x.id===id),history=await api('history/'+id)
+ if(!$('roomStats')||!s)return
+ $('roomStats').innerHTML='<div class=summary>'+timer(s)+' · Entry ₹'+s.fee+' · Minimum increment ₹'+s.increment+'<br>'+when(s.starts)+' → '+when(s.ends)+'<br>Highest bid '+(s.highest?'₹'+s.highest:'—')+' · '+s.extra+'s extension · '+s.deadline+' min to pay</div><details><summary>Bid history ('+s.count+')</summary>'+history.map(x=>'<p>#'+x.pid+' · ₹'+x.amount+' · '+when(x.placed)+'</p>').join('')+'</details>'
+ clocks()
+}
+async function openRoom(id){
+ const s=market.rooms.find(x=>x.id===id)
+ if(!s)return explore()
+ const customer=state?.user&&!state.booking.admin
+ const own=customer?(await callMarket('mine')).items.find(x=>x.room===id):null
+ const open=['Registration','Live'].includes(s.stage)
+ const bid=own?.committed&&s.stage==='Live'&&own.payments.some(p=>p.kind==='Entry'&&p.status==='Paid')
+ sheet(s.name,'<div id=roomStats></div><p>Entry and the winning bid are separate. Only verified entrants can bid. Every eligible non-winner receives five minutes.</p>'+
+ (bid?'<form><label>Bid in INR<input name=amount type=number min="'+(s.highest+s.increment)+'" required></label><button class=primary>Place bid</button></form>':'<p>Payments and new bid commitments are paused.</p>')+
+ (!state?.user?act('Sign in','profile','primary'):customer&&open&&!own?.kind?act(own?'Replace draft':'Prepare entry',['prepareEntry',id],'primary'):act('Dashboard','dashboard','outline')),async d=>{await callMarket('bid',{room:id,amount:+d.amount});await loadMarket();await openRoom(id)})
+ content.dataset.auction=id
+ await roomStats(id)
+}
+function prepareEntry(id){
+ sheet('Prepare entry','<form><label>Name<input name=title maxlength=70 required></label><label>Message<textarea name=message maxlength=350 required></textarea></label><label>Winner display duration<select name=hours><option value=6>6 hours<option value=24>24 hours<option value=168>7 days<option value=720>30 days</select></label><label>Photo<input type=file name=photo accept="image/jpeg,image/png,image/webp" required></label><label><input type=checkbox required>I have permission to share this content.</label><p>Draft only. No fee will be taken.</p><button class=primary>Save draft for review</button></form>',async d=>{
+ const photo=await window.compressPhoto(d.photo)
+ await callMarket('register',{...d,hours:+d.hours,room:id,photo});await dashboard()
+ })
+}
+const blank='<p>No records yet.</p>'
+const fold=(k,v)=>'<details><summary>'+k+'</summary>'+(v||blank)+'</details>'
+const block=v=>'<div class=panel>'+v+'</div>'
+function download(name,data){
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}));link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)
+}
+let personal
+function auctionReceipt(i){const p=personal.items.flatMap(x=>x.payments)[i];if(p?.verified)download('receipt-'+p.ref+'.txt',['Celebration Spotlight',p.kind,p.ref,p.provider,when(p.verified),'INR '+p.amount,p.status].join('\n'))}
+async function dashboard(){
+ if(offline)return showPlans()
+ if(!state?.user)return profile()
+ personal=await callMarket('mine')
+ const {items,profile:f,notes}=personal
+ const payments=items.flatMap(x=>x.payments)
+ sheet('My dashboard','<p>'+esc(state.user.email)+'</p><div class=market-tools>'+act('Active auctions','explore')+act('My memories','mine','primary')+act('Fixed bookings','myBookings')+(state.booking.admin?act('Auction admin','auctionAdmin','primary')+act('Booking admin','adminPanel')+act('Memory management','memoryAdmin'):'')+'</div>'+
+ fold('My profile','<form><label>Display name<input id=nickname name=nickname required maxlength=40></label><label><input type=checkbox name=mail disabled>Email alerts are paused in this preview</label><label>Review after first display<textarea name=review maxlength=300>'+esc(f?.review||'')+'</textarea></label><button>Save profile</button></form>')+
+ '<h3>My celebrations & registrations</h3>'+(items.map(p=>block('<small>'+esc(p.name)+' · '+p.day+' · '+esc(p.review)+'</small><h3>'+esc(p.title)+'</h3><p>'+esc(p.message)+'</p><p>'+(!p.payments[0]?.verified?'Unpaid draft':p.kind==='Premium'?'Won premium':p.kind?'Standard display':p.offer==='Due'?'Payment due '+when(p.due):'Registered')+'</p><p>Highest ₹'+(p.high?.amount||0)+' · '+(p.high?.pid===p.id?'Leading':p.bids.length?'Outbid':'No bids')+'</p>'+act('View room',['openRoom',p.room],'outline'))).join('')||blank)+
+ fold('My bids',items.flatMap(p=>p.bids.map(b=>'<p>'+esc(p.name)+' · ₹'+b.amount+' · '+when(b.placed)+'</p>')).join(''))+
+ ['Entry','Winner'].map(k=>fold(k+' payment history',payments.map((p,i)=>p.kind===k?block('₹'+p.amount+' · '+p.status+(p.verified?act('Receipt',['auctionReceipt',i]):'')):'').join(''))).join('')+
+ fold('Premium & guaranteed display history',items.filter(p=>p.kind).map(p=>block(esc(p.title)+' · '+p.kind+' · '+(p.queue?'Queue #'+p.queue.position+' · Estimated '+when(p.queue.eta):p.start?when(p.start)+' → '+when(p.finish):'Awaiting review'))).join(''))+
+ fold('Notifications ('+notes.length+')',notes.map(n=>block(when(n.created)+' · '+esc(n.body))).join('')),async d=>{await callMarket('profile',d);await dashboard()})
+ $('nickname').value=f?.nickname||''
+}
+async function adminAction(path,d){await callMarket(path,d);await loadMarket();await auctionAdmin()}
+async function auctionAdmin(){
+ const a=management=await callMarket('admin'),c=market.config
+ const paid=a.payments.filter(p=>p.verified&&p.status==='Paid')
+ const sum=f=>'₹'+paid.filter(f).reduce((n,p)=>n+p.amount,0)
+ const stats={'Users':a.users.length,'Today’s participants':a.entries.filter(e=>e.day===a.today&&paid.some(p=>p.pid===e.id&&p.kind==='Entry')).length,'Live rooms':market.rooms.filter(s=>s.stage==='Live').length,'Entry fees':sum(p=>p.kind==='Entry'),'Winning bids':sum(p=>p.kind==='Winner'),'Gross today':sum(p=>new Date(p.verified+19800000).toISOString().startsWith(a.today)),Winners:a.offers.filter(o=>o.status==='Won').length,'Non-winners':a.entries.filter(e=>e.kind==='Standard').length,'Pending winners':a.offers.filter(o=>o.status==='Due').length,'Active premium':market.ads.filter(x=>!x.lane).length,'Standard queue':a.queue.length}
+ sheet('Auction admin',act('Memory management','memoryAdmin','wide')+'<div class=tiles>'+Object.entries(stats).map(([k,v])=>block('<small>'+k+'</small><strong>'+v+'</strong>')).join('')+'</div>'+
+ fold('Schedule & queue settings','<p>IST. Schedule changes apply to empty rooms and future sessions. Occupied rooms keep their terms.</p><form><div class=pair>'+Object.entries(c).map(([k,v],i)=>'<label>'+['Registration opens','Auction starts','Auction ends','Increment ₹','Extension seconds','Deadline minutes','Display slots'][i]+'<input required type='+(i<3?'time':'number')+' name='+k+' value="'+v+'"></label>').join('')+'</div><button class=primary>Save settings</button></form>')+
+ fold('Categories & entry fees',act('Add category',['editCategory',0],'primary')+a.cats.map(x=>act(x.name+' · ₹'+x.fee+(x.enabled?'':' · disabled'),['editCategory',x.id],'wide')).join(''))+
+ fold('Sessions & live bids',market.rooms.map(x=>block(esc(x.name)+' · '+x.stage+' · ₹'+x.highest+act('History',['openRoom',x.id])+(!x.final&&x.ends>market.now?act(x.paused?'Resume':'Pause',['pauseRoom',x.id]):''))).join(''))+
+ fold('Content moderation',a.entries.map(p=>block('<img loading=lazy src="/art/'+p.id+'" alt="Entry"><p>#'+p.id+' '+esc(p.title)+' · '+esc(p.message)+' · '+p.review+'</p>'+(!p.kind?act('Approve',['approveEntry',p.id])+act('Request changes',['requestEdits',p.id]):''))).join(''))+
+ fold('Users & reviews',a.users.map(x=>block(esc(x.email)+(x.id!==state.user.id?act(x.blocked?'Unblock':'Block',['toggleUser',x.id]):'')+(x.review?'<p>'+esc(x.review)+'</p>'+act(x.approved?'Hide':'Publish',['toggleReview',x.id]):''))).join(''))+
+ fold('Winner offers & missed deadlines',a.offers.map(o=>block('#'+o.pid+' · ₹'+o.amount+' · '+o.status+' · '+when(o.due))).join(''))+
+ fold('Payments & refund review',a.payments.map((p,i)=>block('#'+p.pid+' '+p.kind+' ₹'+p.amount+' · '+p.status+(p.flagged?' · Refund review requested':p.status==='Paid'?act('Flag for refund review',['refundReview',i]):''))).join(''))+
+ fold('Standard queue',a.queue.map(x=>block('#'+x.id+' · '+when(x.eta)+act('Move to front',['prioritize',x.id]))).join(''))+
+ fold('Daily & monthly reports','<input type=date id=reportDate value="'+a.today+'">'+act('Daily CSV','dailyReport')+act('Monthly CSV','monthlyReport'))+
+ fold('Activity log',a.log.map(l=>'<p>'+when(l.created)+' · '+esc(l.action)+' · '+esc(l.info)+'</p>').join('')),async d=>{for(const k of ['increment','deadline','extra','slots'])d[k]=+d[k];await adminAction('settings',d)})
+}
+function editCategory(id){
+ const x=management.cats.find(x=>x.id===id)
+ modal('Category','<form><label>Name<input id=catName name=name required maxlength=45></label><label>Entry fee<input name=fee type=number required min=1 value='+(x?.fee||99)+'></label><label><input type=checkbox name=enabled '+(!x||x.enabled?'checked':'')+'>Enabled</label>'+(x?'<label><input type=checkbox name=archive>Remove from future auctions</label>':'')+'<button class=primary>Save</button></form>',d=>adminAction('category',{...d,id,fee:+d.fee}))
+ $('catName').value=x?.name||''
+}
+async function reportCSV(n){
+ const date=$('reportDate').value.slice(0,n),data=await callMarket('report',{date})
+ const cols='day,name,id,uid,kind,amount,status,verified,display,start,finish'.split(',')
+ const safe=x=>'"'+String(x??'').replace(/^[=+@\-\t\r]/,"'$&").replaceAll('"','""')+'"'
+ download('spotlight-'+date+'.csv',[cols.join(','),...data.map(r=>cols.map(k=>safe(r[k])).join(','))].join('\r\n'))
+}
+window.addEventListener('unhandledrejection',e=>{if(e.reason?.message)error(e.reason)})
+if(!privateMemoryPage)loadMarket().catch(error)
+if(!privateMemoryPage)setInterval(clocks,1000)
+if(!offline&&!privateMemoryPage){
+ const updates={}
+ let latest=0,notificationUid
+ updates.onmessage=async()=>{
+ await loadMarket()
+ if(!state?.user)return
+ const msg=await callMarket('latest')
+ if(msg.id&&msg.id!==latest){
+ latest=msg.id;notificationUid=state.user.id
+ $('liveNote').textContent=msg.body;$('liveNote').hidden=false
+ if(box.open&&heading.textContent==='My dashboard'&&!content.querySelector('details[open] form'))await dashboard()
+ }
+ }
+ setInterval(()=>{if(notificationUid!==state?.user?.id)$('liveNote').hidden=true},500)
+ setInterval(()=>{if(!document.hidden)updates.onmessage().catch(()=>{})},30000)
+ setInterval(()=>{if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('.rail:not(:hover)').forEach(el=>el.scrollTo({left:el.scrollLeft+el.clientWidth>=el.scrollWidth-5?0:el.scrollLeft+el.clientWidth,behavior:'smooth'}))},6500)
+}
+</script><script src="memory-wall.js"></script><script src="memory-admin.js"></script><script src="memory-owner.js"></script></html>
+
